@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Kebutuhan Wallpaper</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px;
+            border-radius: 8px;
+            background: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #444;
+        }
+
+        .dark-mode-toggle {
+            text-align: right;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            background: #007bff;
+            color: #fff;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dark-mode-toggle">
+            🌙 <span id="toggle-text">Gelap</span>
+        </div>
+        <h1>Kalkulator Kebutuhan Wallpaper</h1>
+
+        <form id="wallpaper-calculator">
+            <div class="form-group">
+                <label for="room-type">Tipe Ruangan:</label>
+                <select id="room-type">
+                    <option value="living-room">🛋 Ruang Tamu</option>
+                    <option value="bedroom">🛏 Kamar Tidur</option>
+                    <option value="dining-room">🍽 Ruang Makan</option>
+                    <option value="kitchen">🍳 Dapur</option>
+                    <option value="bathroom">🚿 Kamar Mandi</option>
+                    <option value="workspace">💼 Ruang Kerja</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="wall-side">Pilih Dinding:</label>
+                <select id="wall-side">
+                    <option value="front">⬆ Depan</option>
+                    <option value="back">⬇ Belakang</option>
+                    <option value="left">⬅ Kiri</option>
+                    <option value="right">➡ Kanan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="wall-size">Ukuran Dinding:</label>
+                <input type="text" id="wall-size" placeholder="Masukkan ukuran (misal: 3x4 meter)">
+            </div>
+
+            <div class="form-group">
+                <label for="material">Jenis Material:</label>
+                <select id="material">
+                    <option value="vinyl">🎞 Vinyl (0,53m x 10m per roll)</option>
+                    <option value="sticker">🏷 Sticker (0,45m x 8m per roll)</option>
+                    <option value="wall-panel">🪵 Wall Panel (16cm x 290cm per lembar)</option>
+                    <option value="wall-board">🧱 Wall Board (40cm x 290cm per lembar)</option>
+                    <option value="wall-foam">🟦 Wall Foam (Dimensi custom - input manual)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tolerance">Toleransi:</label>
+                <input type="number" id="tolerance" placeholder="Masukkan persentase cadangan (misal: 10%)">
+            </div>
+
+            <button type="submit">🧮 Hitung Kebutuhan Wallpaper</button>
+        </form>
+    </div>
+
+    <script>
+        const toggle = document.querySelector('.dark-mode-toggle');
+        const body = document.body;
+        const toggleText = document.getElementById('toggle-text');
+
+        toggle.addEventListener('click', () => {
+            if (body.classList.contains('dark')) {
+                body.classList.remove('dark');
+                body.style.background = '#f4f4f9';
+                body.style.color = '#333';
+                toggleText.textContent = 'Gelap';
+            } else {
+                body.classList.add('dark');
+                body.style.background = '#333';
+                body.style.color = '#f4f4f9';
+                toggleText.textContent = 'Terang';
+            }
+        });
+    </script>
+</body>
+</html>
